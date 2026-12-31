@@ -33,15 +33,16 @@ function readImageConfig(raw) {
   if (Number.isFinite(cfg.denoisingStrength) && cfg.denoisingStrength > 0 && cfg.denoisingStrength <= 1) {
     out.denoisingStrength = cfg.denoisingStrength;
   }
-  if (Number.isInteger(cfg.maxPixels) && cfg.maxPixels >= 262_144) out.maxPixels = cfg.maxPixels;
+  if (Number.isInteger(cfg.maxPixels) && cfg.maxPixels >= 262_144 && cfg.maxPixels <= 3_000_000) out.maxPixels = cfg.maxPixels;
   return out;
 }
 
 function readConfig(raw) {
   const cfg = raw && typeof raw === "object" ? raw : {};
-  const providers = Array.isArray(cfg.providers) && cfg.providers.length > 0
+  const listed = Array.isArray(cfg.providers)
     ? cfg.providers.map((p) => String(p).trim().toLowerCase()).filter(Boolean)
-    : DEFAULTS.providers;
+    : [];
+  const providers = listed.length > 0 ? listed : DEFAULTS.providers;
   const maxConcurrent = Number.isInteger(cfg.maxConcurrent) && cfg.maxConcurrent >= 1
     ? cfg.maxConcurrent
     : DEFAULTS.maxConcurrent;

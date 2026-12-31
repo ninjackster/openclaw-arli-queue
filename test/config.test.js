@@ -60,6 +60,7 @@ test("holdAfterAbortMs must be a finite number, zero or more", () => {
 test("an empty or non-list providers falls back to arli", () => {
   assert.deepEqual(top({ providers: [] }).providers, ["arli"]);
   assert.deepEqual(top({ providers: "other" }).providers, ["arli"]);
+  assert.deepEqual(top({ providers: ["  ", ""] }).providers, ["arli"]);
   assert.deepEqual(top({ providers: [" Other ", ""] }).providers, ["other"]);
 });
 
@@ -71,8 +72,8 @@ test("denoisingStrength must be above 0 and at most 1", () => {
   check(images, "denoisingStrength", { kept: [0.01, 1], rejected: [0, -0.5, 1.01, "0.5"], fallback: 0.65 });
 });
 
-test("maxPixels must be a whole number of at least 512x512", () => {
-  check(images, "maxPixels", { kept: [262_144, 1_000_000], rejected: [0, 262_143, 500_000.5, "1000000"], fallback: 3_000_000 });
+test("maxPixels must be a whole number from 512x512 to 3 megapixels", () => {
+  check(images, "maxPixels", { kept: [262_144, 1_000_000, 3_000_000], rejected: [3_000_001, 100_000_000, 0, 262_143, 500_000.5, "1000000"], fallback: 3_000_000 });
 });
 
 test("a request for too many pixels is shrunk to the cap", async (t) => {
