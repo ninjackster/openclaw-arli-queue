@@ -109,7 +109,7 @@ The Gateway loads it without a restart. The log shows
 
 ## Tests
 
-    npm test                       # queue, argument cleanup and image helpers, 24 tests
+    npm test                       # queue, argument cleanup, image helpers and config limits, 33 tests
     node test/mock-one-slot-server.mjs 18796 6000   # mock upstream with one slot
     test/run-two.sh <label>        # two simultaneous turns through an isolated Gateway
 
