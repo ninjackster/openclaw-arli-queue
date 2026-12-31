@@ -73,7 +73,7 @@ Optional, under `plugins.entries.arli-queue.config`:
 | `images.editModelPreference` | `[]` | Models tried first for edits. |
 | `images.steps` | `30` | Sampling steps (Arli allows up to 40). |
 | `images.denoisingStrength` | `0.65` | How far an edit may move from the reference image. |
-| `images.maxPixels` | `3000000` | Size cap per image (Arli Plus allows 3 megapixels). |
+| `images.maxPixels` | `3000000` | Size cap per image, up to `3000000` (Arli Plus allows 3 megapixels). |
 | `images.queue` | `true` | Share the chat slot instead of sending image calls in parallel. |
 
 Changing `providers` to an id other than `arli` also needs that id added to
